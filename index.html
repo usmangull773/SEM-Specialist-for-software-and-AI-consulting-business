@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Precision Paid Search Console · Fruition · Senzo · OG Labs</title>
+<style>
+  :root{
+    --bg:#0a0e13; --surface:#10161e; --surface2:#151d27; --line:#222c38; --line2:#2c3846;
+    --ink:#e9eef4; --ink2:#9caab8; --ink3:#5f6d7c;
+    --accent:#3fd68f; --accent-dim:rgba(63,214,143,.10);
+    --warn:#e8a83e; --warn-dim:rgba(232,168,62,.10);
+    --bad:#ee6a52; --bad-dim:rgba(238,106,82,.10);
+    --blue:#5cb3f5; --blue-dim:rgba(92,179,245,.09);
+    --mono:ui-monospace,'SF Mono','Cascadia Code',Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(63,214,143,.25)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  a{color:var(--blue);text-decoration:none}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* ---------- header ---------- */
+  .topbar{height:3px;background:linear-gradient(90deg,var(--accent) 0%,#2fa887 40%,transparent 90%)}
+  header{border-bottom:1px solid var(--line);padding:28px 0 22px;background:
+    radial-gradient(600px 220px at 12% 0%,rgba(63,214,143,.06),transparent 70%),
+    linear-gradient(180deg,#0d131b 0%,var(--bg) 100%)}
+  .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .kicker::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(63,214,143,.7)}
+  h1{font-size:25px;font-weight:650;letter-spacing:-.015em;line-height:1.28}
+  .brief-quote{margin-top:12px;border-left:2px solid var(--accent);padding:2px 0 2px 14px;font-size:14.5px;color:var(--ink2);max-width:780px}
+  .brief-quote b{color:var(--ink);font-weight:600}
+  .brief-quote .src{font-family:var(--mono);font-size:11px;color:var(--ink3);display:block;margin-top:3px;letter-spacing:.05em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-family:var(--mono);font-size:11.5px;padding:4.5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface);transition:border-color .15s}
+  .chip b{color:var(--ink);font-weight:600}
+  .chip.on{border-color:rgba(63,214,143,.4);color:var(--accent);background:var(--accent-dim)}
+  .chip.off{border-color:rgba(238,106,82,.35);color:var(--bad);background:var(--bad-dim)}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(10,14,19,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:2px;overflow-x:auto}
+  nav a{font-family:var(--mono);font-size:12px;color:var(--ink2);padding:12px 13px;white-space:nowrap;border-bottom:2px solid transparent;transition:color .15s}
+  nav a:hover{color:var(--ink)}
+  nav a.hot{color:var(--accent);border-bottom-color:var(--accent)}
+
+  section{padding:36px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-n{font-family:var(--mono);font-size:12px;color:var(--accent)}
+  h2{font-size:19px;font-weight:650;letter-spacing:-.01em}
+  .sec-sub{color:var(--ink2);font-size:14px;margin-bottom:18px;max-width:820px}
+
+  /* ---------- audit cards ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;transition:border-color .18s,transform .18s}
+  .card:hover{border-color:var(--line2);transform:translateY(-1px)}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:5px;margin-bottom:10px}
+  .tag::before{font-size:10px}
+  .tag.bad{background:var(--bad-dim);color:var(--bad)} .tag.bad::before{content:'✕'}
+  .tag.warn{background:var(--warn-dim);color:var(--warn)} .tag.warn::before{content:'!'}
+  .tag.good{background:var(--accent-dim);color:var(--accent)} .tag.good::before{content:'✓'}
+  .card h3{font-size:14.5px;font-weight:640;margin-bottom:6px}
+  .card p{font-size:13.5px;color:var(--ink2)}
+  .card p b{color:var(--ink);font-weight:600}
+  .card .fix{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink2)}
+  .card .fix b{color:var(--accent);font-weight:600;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .foot-note{font-size:12.5px;color:var(--ink3);margin-top:12px;max-width:900px}
+
+  /* ---------- simulator ---------- */
+  .sim{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .sim-top{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:center}
+  .sim-top .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-right:4px}
+  .preset{font-family:var(--mono);font-size:12.5px;padding:6px 13px;border-radius:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink2);cursor:pointer;transition:border-color .15s,color .15s}
+  .preset:hover{border-color:var(--line2);color:var(--ink)}
+  .preset.on{border-color:rgba(63,214,143,.5);color:var(--accent);background:var(--accent-dim)}
+  .sim-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .sim-in{padding:18px;border-right:1px solid var(--line)}
+  .ctl{margin-bottom:16px}
+  .ctl:last-child{margin-bottom:4px}
+  .ctl .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .ctl label{font-size:13px;color:var(--ink2)}
+  .ctl .val{font-family:var(--mono);font-size:14px;color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;appearance:none;height:4px;border-radius:2px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);cursor:pointer;box-shadow:0 0 0 1px rgba(63,214,143,.4)}
+  input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);cursor:pointer}
+  .sim-out{padding:18px;display:flex;flex-direction:column;gap:10px}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .stat .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
+  .stat .v{font-family:var(--mono);font-size:20px;font-weight:650;margin-top:2px}
+  .verdict{border-radius:8px;padding:12px 14px;font-size:13.5px;border:1px solid var(--line)}
+  .verdict .vt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:3px}
+  .verdict.pass{background:var(--accent-dim);border-color:rgba(63,214,143,.35)} .verdict.pass .vt{color:var(--accent)}
+  .verdict.fail{background:var(--bad-dim);border-color:rgba(238,106,82,.3)} .verdict.fail .vt{color:var(--bad)}
+  .verdict p{color:var(--ink2)}
+  .verdict p b{color:var(--ink)}
+  .sim-note{font-size:12px;color:var(--ink3);padding:10px 18px;border-top:1px solid var(--line);font-family:var(--mono);line-height:1.6}
+
+  /* ---------- architecture ---------- */
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tab{font-family:var(--mono);font-size:12.5px;padding:7px 15px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer;transition:border-color .15s,color .15s}
+  .tab:hover{border-color:var(--line2);color:var(--ink)}
+  .tab.on{border-color:rgba(92,179,245,.45);color:var(--blue);background:var(--blue-dim)}
+  .arch{display:none}
+  .arch.on{display:block}
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface2)}
+  td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+  tbody tr{transition:background .12s}
+  tbody tr:hover{background:var(--surface2)}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--ink);font-weight:600}
+  .mt{font-family:var(--mono);font-size:11.5px;color:var(--accent)}
+  .mcc{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;padding:13px 16px;font-size:13.5px;color:var(--ink2)}
+  .mcc b{color:var(--ink)}
+  .mcc .neg{font-family:var(--mono);font-size:12px;color:var(--warn)}
+
+  /* ---------- worked example ---------- */
+  .worked{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .worked-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:14px}
+  .kw{font-family:var(--mono);font-size:17px;font-weight:650;color:var(--ink)}
+  .kw-meta{font-family:var(--mono);font-size:12.5px;color:var(--ink3)}
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .step{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:13px 15px;transition:border-color .18s}
+  .step:hover{border-color:var(--line2)}
+  .step .n{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+  .step p{font-size:13.5px;color:var(--ink2)}
+  .step p b{color:var(--ink)}
+  .honest{margin-top:12px;background:var(--blue-dim);border:1px solid rgba(92,179,245,.3);border-radius:8px;padding:13px 16px;font-size:13.5px;color:var(--ink2)}
+  .honest b{color:var(--blue)}
+
+  /* ---------- 30 min ---------- */
+  .tl{border-left:2px solid var(--line);margin-left:6px;padding-left:22px;display:flex;flex-direction:column;gap:14px}
+  .tl-item{position:relative}
+  .tl-item::before{content:'';position:absolute;left:-28px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+  .tl-time{font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.06em}
+  .tl-item h4{font-size:14px;font-weight:640;margin:2px 0 3px}
+  .tl-item p{font-size:13.5px;color:var(--ink2);max-width:860px}
+  .tl-item p b{color:var(--ink)}
+
+  /* ---------- 30 days ---------- */
+  .weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .week{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 15px;transition:border-color .18s}
+  .week:hover{border-color:var(--line2)}
+  .week .wn{font-family:var(--mono);font-size:11px;color:var(--blue);letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+  .week h4{font-size:13.5px;font-weight:640;margin-bottom:6px}
+  .week ul{list-style:none}
+  .week li{font-size:12.5px;color:var(--ink2);padding:3px 0 3px 14px;position:relative}
+  .week li::before{content:'▸';position:absolute;left:0;color:var(--ink3);font-size:10px;top:5px}
+  .gate{margin-top:12px;background:var(--warn-dim);border:1px solid rgba(232,168,62,.35);border-radius:8px;padding:12px 16px;font-size:13.5px;color:var(--ink2)}
+  .gate b{color:var(--warn);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+
+  /* ---------- guardrails + footer ---------- */
+  .rails{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .rail{display:flex;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-size:13px;color:var(--ink2);transition:border-color .18s}
+  .rail:hover{border-color:var(--line2)}
+  .rail .ok{color:var(--accent);font-family:var(--mono);font-weight:700}
+  .rail b{color:var(--ink)}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding:20px 0 30px;font-size:12.5px;color:var(--ink3)}
+  footer .num{color:var(--ink2)}
+
+  @media(max-width:840px){
+    .grid3,.steps,.weeks,.rails{grid-template-columns:1fr}
+    .sim-body{grid-template-columns:1fr}
+    .sim-in{border-right:none;border-bottom:1px solid var(--line)}
+    .stat-row{grid-template-columns:repeat(3,1fr)}
+    h1{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<header>
+  <div class="wrap">
+    <div class="kicker">PRECISION · PAID SEARCH CONSOLE · AUG 2026</div>
+    <h1>One portfolio plan for Fruition, Senzo &amp; OG Labs, built before access, from what your accounts already reveal.</h1>
+    <div class="brief-quote">
+      <b>"Precision beats volume everywhere in this portfolio."</b> Your brief says it; this console is built on that sentence. Below: what I verified across your three domains with zero account access, a live CPL model on your own keyword economics, and the exact structure I would launch.
+      <span class="src">ENGAGEMENT BRIEF · SECTION 1 · AUG 2026</span>
+    </div>
+    <div class="chips">
+      <span class="chip on"><b>Exact + phrase only</b></span>
+      <span class="chip off">No broad match · No PMax</span>
+      <span class="chip"><b>Tracking verified before $1 spent</b></span>
+      <span class="chip">MCC-level shared negatives</span>
+      <span class="chip">SQL-scored, not form-fill-scored</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#audit">01 · Pre-access audit</a>
+    <a href="#sim">02 · CPL simulator</a>
+    <a href="#arch">03 · Account architecture</a>
+    <a href="#worked">04 · Worked example</a>
+    <a href="#str">05 · Search-terms method</a>
+    <a href="#plan">06 · First 30 days</a>
+  </div>
+</nav>
+
+<!-- ======================= 01 AUDIT ======================= -->
+<section id="audit">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">01</span><h2>What I verified before asking for access</h2></div>
+    <p class="sec-sub">Checked on 16 Aug 2026 via page source, network-layer tag inspection and Google Ads Transparency Center. Every item below is observable and re-checkable. Nothing here is assumed.</p>
+    <div class="grid3">
+      <div class="card">
+        <span class="tag bad">Blocker · Senzo</span>
+        <h3>Zero measurement installed</h3>
+        <p>senzo.com.au (WordPress + Elementor) loads <b>no GTM, no GA4, no Google Ads tag, no Meta pixel</b>. Nothing that lands on this site today is measurable.</p>
+        <div class="fix"><b>Plan</b>: full GA4 + GTM + conversion-action build in Phase 1, before any Senzo campaign exists.</div>
+      </div>
+      <div class="card">
+        <span class="tag bad">Blocker · OG Labs</span>
+        <h3>Greenfield domain, placeholder site</h3>
+        <p>oglabs.co currently serves a builder placeholder with a contact form: <b>no tracking, no service pages</b>. The planned LPs (<span class="num">/services/hubspot-implementation</span> et al.) return <b>404</b> today.</p>
+        <div class="fix"><b>Plan</b>: tracking built from zero and test-verified before launch. Not a dollar before verification.</div>
+      </div>
+      <div class="card">
+        <span class="tag warn">Fragile · Fruition</span>
+        <h3>Ads tag live, but hard-coded &amp; GA4-blind</h3>
+        <p>fruitionservices.io fires Google Ads tag <b>AW-71752570</b> (remarketing collecting) as a <b>hard-coded gtag: no GTM container and no GA4 property detected</b> on the page. Conversion QA and cutover-safe changes are hard in this state.</p>
+        <div class="fix"><b>Plan</b>: migrate to GTM, add GA4 + enhanced conversions; coordinate with Vadim so tracking survives the Wix→Next.js cutover.</div>
+      </div>
+      <div class="card">
+        <span class="tag warn">Pre-launch gate · Fruition</span>
+        <h3>The stat conflict is real. I found it too.</h3>
+        <p>Your homepage claims <b class="num">800+</b> implementations; <span class="num">/monday-implementation-consultants</span> says <b class="num">500+</b>. Your brief flags exactly this, and it independently reproduces from the outside.</p>
+        <div class="fix"><b>Plan</b>: launch QA includes a claims-consistency pass on every ad LP; ad copy carries evidenced figures only.</div>
+      </div>
+      <div class="card">
+        <span class="tag warn">Coverage · Portfolio</span>
+        <h3>One live ad across three brands</h3>
+        <p>Ads Transparency shows exactly <b>one active creative</b> (Fruition, AU only, last shown 15 Aug): a generic services RSA pointing to <span class="num">/monday-partners/consultants</span>. <b>Senzo and OG Labs: "0 ads / No ads found", any region.</b> No Meta pixel on any site and no results in Meta Ad Library.</p>
+        <div class="fix"><b>Plan</b>: brand protection first (your brief: "fruition" = 3,600 AU searches/mo, 66% of organic), then the partner and implementation builds in your launch order.</div>
+      </div>
+      <div class="card">
+        <span class="tag good">Ready · Fruition</span>
+        <h3>Two conversion assets already strong</h3>
+        <p><span class="num">/monday-implementation-consultants</span> (30-min booking widget) and <span class="num">/ai-readiness-blueprint</span> (12-question assessment funnel) are live and conversion-ready. They map cleanly to your primary and tertiary conversion actions.</p>
+        <div class="fix"><b>Plan</b>: wire <b>meeting_booked</b>, <b>form_submit</b>, <b>assessment_started</b> as distinct conversion actions with values from day one.</div>
+      </div>
+    </div>
+    <p class="foot-note">Also noted: fruitionmonday.com runs in parallel with the main domain (a brand-consistency and Quality Score item for week 1), and the Senzo LPs (<span class="num">/atlassian-partner-australia</span>, <span class="num">/services/atlassian-cloud-migration</span>) both return 404 today, so launch QA against the new pages is genuinely on the critical path.</p>
+  </div>
+</section>
+
+<!-- ======================= 02 SIMULATOR ======================= -->
+<section id="sim">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">02</span><h2>Your pilot economics, live</h2></div>
+    <p class="sec-sub">An interactive model on the CPCs, budgets and CPL gates from your brief. Drag the sliders. The read is the same one we would make weekly: does this configuration clear your CPL gate, and if not, which lever moves first?</p>
+    <div class="sim">
+      <div class="sim-top">
+        <span class="lbl">Preset</span>
+        <button class="preset" data-p="fruition">Fruition · monday partner</button>
+        <button class="preset on" data-p="senzo">Senzo · atlassian partner</button>
+        <button class="preset" data-p="oglabs">OG Labs · hubspot impl.</button>
+      </div>
+      <div class="sim-body">
+        <div class="sim-in">
+          <div class="ctl">
+            <div class="row"><label>Avg. CPC</label><span class="val num" id="v-cpc">$21.25</span></div>
+            <input type="range" id="r-cpc" min="8" max="50" step="0.25" value="21.25">
+          </div>
+          <div class="ctl">
+            <div class="row"><label>Landing-page conversion rate</label><span class="val num" id="v-cvr">4.0%</span></div>
+            <input type="range" id="r-cvr" min="1" max="10" step="0.1" value="4">
+          </div>
+          <div class="ctl">
+            <div class="row"><label>Monthly budget</label><span class="val num" id="v-bud">$2,000</span></div>
+            <input type="range" id="r-bud" min="500" max="6000" step="100" value="2000">
+          </div>
+        </div>
+        <div class="sim-out">
+          <div class="stat-row">
+            <div class="stat"><div class="k">Click capacity / mo</div><div class="v num" id="o-clicks">94</div></div>
+            <div class="stat"><div class="k">Leads / mo</div><div class="v num" id="o-leads">3.8</div></div>
+            <div class="stat"><div class="k">Projected CPL</div><div class="v num" id="o-cpl">$531</div></div>
+          </div>
+          <div class="verdict fail" id="o-verdict">
+            <span class="vt" id="o-vt">✕ MISSES TARGET</span>
+            <p id="o-vp"></p>
+          </div>
+          <div class="verdict" style="background:var(--surface2)">
+            <span class="vt" style="color:var(--ink3)">THE POINT</span>
+            <p>At $20–46 CPCs, CPL is <b>CPC ÷ CVR</b> and almost nothing else. That is why this account is won with match-type discipline, negatives and LP feedback, not with more budget.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sim-note">Illustrative model. CPC presets are your brief's per-keyword figures (SE Ranking/Semrush, Aug 2026; US-market rates where your brief lists them); budgets and CPL gates are your pilot numbers, billed in each entity's currency. Real click volume is additionally capped by search volume: the model shows budget capacity and the CPL math, not a promise. Gates: Fruition ≤ A$350 · Senzo ≤ A$500 · OG Labs ≤ US$450 + ≥8 SQLs.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 03 ARCHITECTURE ======================= -->
+<section id="arch">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">03</span><h2>Three accounts, one MCC discipline</h2></div>
+    <p class="sec-sub">Launch order follows your brief. Every campaign is a tight single-theme build: exact and phrase only, one intent per ad group, negatives shared at MCC level from day one.</p>
+    <div class="tabs">
+      <button class="tab on" data-t="fruition">Fruition</button>
+      <button class="tab" data-t="senzo">Senzo</button>
+      <button class="tab" data-t="oglabs">OG Labs</button>
+    </div>
+
+    <div class="arch on" id="arch-fruition">
+      <table>
+        <thead><tr><th style="width:34%">Campaign</th><th style="width:14%">Markets</th><th style="width:20%">Match / bidding</th><th>Landing + note</th></tr></thead>
+        <tbody>
+          <tr><td><b>1 · Brand protection: "fruition"</b></td><td>AU</td><td><span class="mt">Exact + phrase · manual CPC</span></td><td>Homepage / brand LP. Your brief: 3,600 searches/mo, 66% of organic. Defend it, target <b>impression share ≥ 90%</b>, negatives for navigational "login / careers".</td></tr>
+          <tr><td><b>2 · monday.com partner / consultant / implementation</b></td><td>AU · US · UK</td><td><span class="mt">Exact + phrase · manual → tCPA</span></td><td><span class="num">/monday-implementation-consultants</span>. One ad group per intent (partner / consultant / implementation), never mixed.</td></tr>
+          <tr><td><b>3 · AI consulting Sydney/AU + readiness assessment</b></td><td>AU</td><td><span class="mt">Exact + phrase · manual CPC</span></td><td><span class="num">/ai-readiness-blueprint</span>. "Assessment started" as tertiary conversion feeds the funnel while call volume builds.</td></tr>
+          <tr><td><b>4 · Remarketing</b></td><td>AU · US · UK</td><td><span class="mt">Audience-only</span></td><td>Seeded from the AW-71752570 lists already collecting. Launch gated on the stats sign-off and the Wix→Next.js cutover with Vadim.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="arch" id="arch-senzo">
+      <table>
+        <thead><tr><th style="width:34%">Campaign</th><th style="width:14%">Markets</th><th style="width:20%">Match / bidding</th><th>Landing + note</th></tr></thead>
+        <tbody>
+          <tr><td><b>1 · Atlassian partner: AU</b></td><td>AU</td><td><span class="mt">Exact only · manual CPC</span></td><td><span class="num">/atlassian-partner-australia</span> (404 today, QA before launch). Senzo owns all Atlassian terms portfolio-wide.</td></tr>
+          <tr><td><b>2 · Cloud migration: deadline messaging</b></td><td>AU → US test</td><td><span class="mt">Exact + phrase · manual CPC</span></td><td><span class="num">/services/atlassian-cloud-migration</span> (404 today). Deadline-driven intent will not wait for rankings; the copy should say so. The current site has zero urgency messaging.</td></tr>
+          <tr><td><b>3 · JSM consulting: small exact test</b></td><td>AU</td><td><span class="mt">Exact only · capped test</span></td><td>Small, capped, kill-or-scale on SQL evidence at the 90-day gate, not on clicks.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="arch" id="arch-oglabs">
+      <table>
+        <thead><tr><th style="width:34%">Campaign</th><th style="width:14%">Markets</th><th style="width:20%">Match / bidding</th><th>Landing + note</th></tr></thead>
+        <tbody>
+          <tr><td><b>0 · Gate</b></td><td>—</td><td><span class="mt">No spend</span></td><td><b>Greenfield rule:</b> GA4 + GTM + conversion actions built, tag-verified, test conversion seen in both GA4 and Ads. Then budget. In that order, always.</td></tr>
+          <tr><td><b>1 · HubSpot implementation</b></td><td>US</td><td><span class="mt">Exact + phrase · manual → tCPA</span></td><td><span class="num">/services/hubspot-implementation</span> (pending). The volume anchor: 1,000 searches/mo at $25.36. This is where the ≥8 SQL target is won.</td></tr>
+          <tr><td><b>2 · ClickUp consultant: category exact</b></td><td>US</td><td><span class="mt">Exact only · manual CPC</span></td><td><span class="num">/services/clickup-consultant</span> (pending). $17.36 CPC is the portfolio's cheapest test; verdict at the 90-day gate.</td></tr>
+          <tr><td><b>3 · Salesforce→HubSpot migration</b></td><td>US</td><td><span class="mt">Exact + phrase · manual CPC</span></td><td><span class="num">/migrations/salesforce-to-hubspot</span> (pending). $12.95 CPC, high-intent switcher traffic, the best CPA math on paper in your table ($260–430).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mcc"><b>MCC-level shared negatives, maintained weekly:</b> <span class="neg">jobs · careers · salary · hiring · login · sign in · free · tutorial · course · certification · "what is" · review-only intent · each entity's brand negated in the other two accounts.</span> Cross-entity rules hard-coded per your governance: Senzo owns Atlassian terms; no one bids "clickup vs monday"; no cross-entity brand bidding, ever.</div>
+  </div>
+</section>
+
+<!-- ======================= 04 WORKED EXAMPLE ======================= -->
+<section id="worked">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">04</span><h2>The hardest keyword in your portfolio, worked</h2></div>
+    <p class="sec-sub">Your screening question #2, answered on your own numbers.</p>
+    <div class="worked">
+      <div class="worked-head">
+        <span class="kw">"atlassian partner"</span>
+        <span class="kw-meta">UK · 70 searches/mo · £46.43 CPC · Senzo</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">Structure</div>
+          <p>Its own campaign (budget control), one ad group: <b>[atlassian partner]</b>, <b>[atlassian partners]</b>, <b>[atlassian solution partner]</b> + phrase <b>"atlassian partner uk"</b>. Nothing else shares this budget. Sibling intents (jira consultant, jira migration) live in their own ad groups: one intent, one message, one page.</p>
+        </div>
+        <div class="step">
+          <div class="n">Bidding</div>
+          <p><b>Manual CPC, first bid around £38–40</b>, below top-of-page. Position 3 is fine; at £46 you buy the click, not the trophy. No smart bidding: at a handful of clicks per week the algorithm has nothing to learn from. Bids reviewed weekly against SQL evidence, not position.</p>
+        </div>
+        <div class="step">
+          <div class="n">Budget &amp; math</div>
+          <p>Cap at <b>~£8–10/day (~£250–300/mo)</b> inside Senzo's A$2k pilot. Honest math: 70 searches yield roughly <b>5–7 clicks/mo</b>; at a 4% LP conversion rate that is <b>~0.2–0.3 leads per month, about one lead a quarter</b>. One keyword cannot prove itself alone, so it is judged as a themed cluster at your 90-day gate, on SQLs.</p>
+        </div>
+        <div class="step">
+          <div class="n">Protection</div>
+          <p>Negatives before launch: <b>jobs, careers, salary, program, become, requirements, list, directory, logo</b>. "Atlassian partner" attracts people who want to <i>become</i> partners, not hire one. Search-terms review twice weekly in weeks 1–2, then weekly. Every pound here defends against wrong-intent clicks that cost £46 each.</p>
+        </div>
+      </div>
+      <div class="honest"><b>What I will not pretend:</b> at this volume, nobody can promise a CPL in month one. What I can promise is that every £46 click lands on verified tracking, against a tight exact theme, with wrong-intent queries excluded before they spend, so your brief's 90-day continue / pause / shift-to-US decision is made on clean data.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 05 SEARCH TERMS ======================= -->
+<section id="str">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">05</span><h2>First 30 minutes in a search-terms report I have never seen</h2></div>
+    <p class="sec-sub">Your screening question #3: the actual sequence, not a philosophy.</p>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-time">00–05 min · Frame it</div>
+        <h4>Sort by cost, not clicks</h4>
+        <p>Longest sensible date range, sorted descending by <b>spend</b>. In a thin account, five queries usually carry half the budget. I want to know those five before anything else.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">05–15 min · Kill leaks</div>
+        <h4>Wrong-intent sweep, negatives drafted live</h4>
+        <p>Scan for the classic B2B leaks: <b>jobs / careers / salary, become-a-partner, free / tutorial / course, login / support, competitor-brand-only</b> queries. Each becomes a negative at the right level: ad group, campaign, or the MCC shared list if it can never convert for any brand.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">15–25 min · Find money</div>
+        <h4>Converting and near-converting queries → match-type decisions</h4>
+        <p>Every query with a conversion (or an SQL tag) gets checked: is it an exact keyword yet? Phrase-matched queries that convert get <b>promoted to exact</b> with their own bid. High-cost zero-conversion queries get a bid-down or a kill, always with volume context, because at 5 clicks a keyword is not failing, it is <b>undecided</b>.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">25–30 min · Report it</div>
+        <h4>Three actions, one sentence each</h4>
+        <p>The Slack-ready output: <b>what leaked, what I promoted, what I am watching</b>, with the spend each action touches. If an insight cannot be written that plainly, it is not ready to act on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 06 PLAN ======================= -->
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">06</span><h2>Phase 1: the first 30 days</h2></div>
+    <p class="sec-sub">Maps to your 30–40 hour setup estimate. Tracking is the product of weeks 1–2; campaigns are the product of weeks 3–4.</p>
+    <div class="weeks">
+      <div class="week">
+        <div class="wn">Week 1</div>
+        <h4>Foundation &amp; access</h4>
+        <ul>
+          <li>MCC invites, GA4 roles (no passwords, matching your policy)</li>
+          <li>Measurement plan per brand: conversion actions, values, your UTM convention</li>
+          <li>GTM containers: Senzo + OG Labs from zero; Fruition migrated off hard-coded gtag</li>
+          <li>Kickoff: budgets and targets confirmed, stats sign-off status checked</li>
+        </ul>
+      </div>
+      <div class="week">
+        <div class="wn">Week 2</div>
+        <h4>Tracking verified</h4>
+        <ul>
+          <li>GA4 + Ads conversions live: meeting_booked, form_submit, assessment_started</li>
+          <li>Enhanced conversions enabled and validated</li>
+          <li>Test conversions fired and seen in both GA4 and Ads on all 3 brands</li>
+          <li>Cutover plan with Vadim so Fruition tracking survives Wix→Next.js</li>
+        </ul>
+      </div>
+      <div class="week">
+        <div class="wn">Week 3</div>
+        <h4>Builds &amp; QA</h4>
+        <ul>
+          <li>Campaign builds per your written brief, launch order as specified</li>
+          <li>MCC shared negative lists seeded from B2B leak patterns and attached</li>
+          <li>Launch QA vs new LPs: 404 check, claims consistency, form and booking test</li>
+          <li>Ad copy from Ishani's material, human-reviewed, no unevidenced claims</li>
+        </ul>
+      </div>
+      <div class="week">
+        <div class="wn">Week 4</div>
+        <h4>Staged launch</h4>
+        <ul>
+          <li>Brand protection live first (Fruition), then partner and implementation builds</li>
+          <li>Deadline migration campaign live with urgency copy</li>
+          <li>Twice-weekly search-terms pass during first spend</li>
+          <li>First weekly Slack summary: spend, leads, CPL, SQLs, actions taken</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gate"><b>Standing gate:</b> a campaign goes live only when its landing page exists, converts in a test, and its conversion actions are verified end-to-end. OG Labs is greenfield, so it launches last and cleanest. This is the boring rule that saves the first month's budget.</div>
+  </div>
+</section>
+
+<!-- ======================= GUARDRAILS ======================= -->
+<section id="rails">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">07</span><h2>Your guardrails, adopted as written</h2></div>
+    <div class="rails">
+      <div class="rail"><span class="ok">✓</span><span><b>No broad match, no PMax</b>, not without explicit written sign-off, per your brief.</span></div>
+      <div class="rail"><span class="ok">✓</span><span><b>Entity boundaries hard-coded</b>: Senzo owns Atlassian terms; no "clickup vs monday" bidding from OG Labs; no cross-entity brand bidding, ever.</span></div>
+      <div class="rail"><span class="ok">✓</span><span><b>MCC invite + GA4 roles only</b>: no credential sharing in either direction; all accounts, data and audiences remain yours.</span></div>
+      <div class="rail"><span class="ok">✓</span><span><b>No AI-shipped ad copy</b>: every ad human-reviewed against landing-page claims; no superlatives that cannot be evidenced.</span></div>
+      <div class="rail"><span class="ok">✓</span><span><b>Weekly Slack per entity</b>: spend, leads, CPL, SQL count, actions taken, one recommendation. Monthly Looker Studio + 30-min call.</span></div>
+      <div class="rail"><span class="ok">✓</span><span><b>Optimise to SQLs, not form fills</b>: weekly lead scoring with your team drives bids, so spend follows revenue.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Prepared 16 Aug 2026 for the Fruition · Senzo · OG Labs paid search engagement · All audit observations independently verifiable via page source, tag inspection and Google Ads Transparency Center · Model figures sourced from the engagement brief (SE Ranking/Semrush, Aug 2026) · <span class="num">Sydney overlap: confirmed in proposal</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---------- simulator ----------
+  var presets={
+    fruition:{cpc:18.10,cvr:4.0,bud:4000,target:350,name:'Fruition',gate:'≤ A$350'},
+    senzo:{cpc:21.25,cvr:4.0,bud:2000,target:500,name:'Senzo',gate:'≤ A$500'},
+    oglabs:{cpc:25.36,cvr:4.0,bud:2000,target:450,name:'OG Labs',gate:'≤ US$450'}
+  };
+  var cur='senzo';
+  var rc=document.getElementById('r-cpc'),rv=document.getElementById('r-cvr'),rb=document.getElementById('r-bud');
+  var vc=document.getElementById('v-cpc'),vv=document.getElementById('v-cvr'),vb=document.getElementById('v-bud');
+  var oc=document.getElementById('o-clicks'),ol=document.getElementById('o-leads'),op=document.getElementById('o-cpl');
+  var vd=document.getElementById('o-verdict'),vt=document.getElementById('o-vt'),vp=document.getElementById('o-vp');
+
+  function fmt(n){return n.toLocaleString('en-US',{maximumFractionDigits:0});}
+  function calc(){
+    var p=presets[cur];
+    var cpc=parseFloat(rc.value),cvr=parseFloat(rv.value)/100,bud=parseFloat(rb.value);
+    vc.textContent='$'+cpc.toFixed(2);
+    vv.textContent=(cvr*100).toFixed(1)+'%';
+    vb.textContent='$'+fmt(bud);
+    var clicks=bud/cpc, leads=clicks*cvr, cpl=cpc/cvr;
+    oc.textContent=fmt(clicks);
+    ol.textContent=leads.toFixed(1);
+    op.textContent='$'+fmt(cpl);
+    var needCvr=(cpc/p.target)*100;
+    if(cpl<=p.target){
+      vd.className='verdict pass'; vt.textContent='✓ CLEARS YOUR GATE';
+      vp.innerHTML='Against the <b>'+p.gate+' CPL</b> gate for '+p.name+', this configuration clears, with ~<b>'+leads.toFixed(1)+' leads/mo</b> of budget capacity. The next question is lead <b>quality</b>: SQL scoring decides scaling, not this number.';
+    }else{
+      vd.className='verdict fail'; vt.textContent='✕ MISSES TARGET';
+      vp.innerHTML='Against the <b>'+p.gate+' CPL</b> gate, this falls short. At $'+cpc.toFixed(2)+' CPC you need <b>≥ '+needCvr.toFixed(1)+'% LP conversion</b> to pass, which is exactly why LP feedback to your web team sits in my weekly loop before bids get touched.';
+    }
+  }
+  [rc,rv,rb].forEach(function(r){r.addEventListener('input',calc);});
+  document.querySelectorAll('.preset').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.preset').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      cur=b.dataset.p;
+      var p=presets[cur];
+      rc.value=p.cpc; rv.value=p.cvr; rb.value=p.bud;
+      calc();
+    });
+  });
+  calc();
+
+  // ---------- tabs ----------
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+      document.querySelectorAll('.arch').forEach(function(x){x.classList.remove('on');});
+      t.classList.add('on');
+      document.getElementById('arch-'+t.dataset.t).classList.add('on');
+    });
+  });
+
+  // ---------- nav highlight ----------
+  var links=document.querySelectorAll('nav a');
+  var secs=Array.prototype.map.call(links,function(a){return document.querySelector(a.getAttribute('href'));});
+  function onScroll(){
+    var y=window.scrollY+90, idx=0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) idx=i; });
+    links.forEach(function(a,i){ a.classList.toggle('hot',i===idx); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
